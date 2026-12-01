@@ -130,7 +130,7 @@ allow-star-arg-any = true
     "useless-expression",  # B018
     "multiple-with-statements",  # SIM117: FIXME: use a single `with` statement
     # Test function return types add noise without much value.
-    "missing-return-type-undocumented-public-function",  # ANN201
+    "missing-return-type-public-function",  # ANN201
     "missing-return-type-private-function",  # ANN202
 ]
 "pytest_jubilant/__init__.py" = [
