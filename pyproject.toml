@@ -106,6 +106,10 @@ select = [
     "TC",  # flake8-type-checking
     "D",  # pyflakes-docstrings
     "ANN",  # flake8-annotations
+    "blanket-noqa",  # PGH004
+    "pytest-assert-in-except",  # PT017
+    "print",  # T201
+    "useless-try-except",  # TRY203
 ]
 ignore = [
     # Return types of magic methods are obvious (and mostly enforced by the type checker).
@@ -132,6 +136,11 @@ allow-star-arg-any = true
     # Test function return types add noise without much value.
     "missing-return-type-public-function",  # ANN201
     "missing-return-type-private-function",  # ANN202
+    "print",  # T201
+]
+# A command-line script: printing is its output.
+".github/*" = [
+    "print",  # T201
 ]
 "pytest_jubilant/__init__.py" = [
     "missing-trailing-period",  # D400
