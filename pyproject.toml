@@ -137,7 +137,6 @@ allow-star-arg-any = true
     # Test function return types add noise without much value.
     "missing-return-type-public-function",  # ANN201
     "missing-return-type-private-function",  # ANN202
-    "print",  # T201
 ]
 # A command-line script: printing is its output.
 ".github/*" = [
