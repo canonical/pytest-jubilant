@@ -36,7 +36,7 @@ _MODEL_PREFIX_KEY = pytest.StashKey[str]()
 
 # Directory used for --juju-dump-logs when neither an explicit path nor
 # pytest's --log-file/log_file are set.
-_DEFAULT_DUMP_LOGS_DIR = pathlib.Path(".logs")
+_DEFAULT_DUMP_LOGS_DIR = pathlib.Path("logs")
 
 # Sentinel for "--juju-dump-logs was passed with no path", so pytest_configure
 # can resolve it against pytest's own --log-file/log_file setting once the
@@ -118,8 +118,8 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         default=None,
         type=_dump_logs_dir,
         help="Dump the juju debug-log for each model prior to teardown. "
-        "With no path, uses the directory of pytest's --log-file/log_file if set, "
-        "otherwise './.logs'.",
+        "With no path, uses the directory of pytest's --log-file/log_file if that "
+        "includes one, otherwise './logs'.",
     )
 
 

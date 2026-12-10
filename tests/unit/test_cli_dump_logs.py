@@ -19,7 +19,7 @@ def test_dump_logs_not_passed(pytester: pytest.Pytester):
     result = pytester.runpytest()
     result.assert_outcomes(passed=1)
 
-    assert not (pytester.path / ".logs").exists()
+    assert not (pytester.path / "logs").exists()
 
 
 def test_dump_logs_empty_path_disables(pytester: pytest.Pytester):
@@ -39,10 +39,10 @@ def test_dump_logs_default_path(pytester: pytest.Pytester):
     result = pytester.runpytest("--juju-dump-logs")
     result.assert_outcomes(passed=1)
 
-    foo_log_path = pytester.path / ".logs" / "jubilant-deadbeef-test-file-foo-juju-debug.log"
+    foo_log_path = pytester.path / "logs" / "jubilant-deadbeef-test-file-foo-juju-debug.log"
     assert foo_log_path.exists()
     assert foo_log_path.read_text() == "stdout patched by conftest.py"
-    bar_log_path = pytester.path / ".logs" / "jubilant-deadbeef-test-file-bar-juju-debug.log"
+    bar_log_path = pytester.path / "logs" / "jubilant-deadbeef-test-file-bar-juju-debug.log"
     assert bar_log_path.exists()
     assert bar_log_path.read_text() == "stdout patched by conftest.py"
 
@@ -57,7 +57,7 @@ def test_dump_logs_default_path_uses_log_file_directory(pytester: pytest.Pyteste
 
     foo_log_path = log_file.parent / "jubilant-deadbeef-test-file-foo-juju-debug.log"
     assert foo_log_path.exists()
-    assert not (pytester.path / ".logs").exists()
+    assert not (pytester.path / "logs").exists()
 
 
 def test_dump_logs_default_path_uses_ini_log_file_directory(pytester: pytest.Pytester):
@@ -70,7 +70,20 @@ def test_dump_logs_default_path_uses_ini_log_file_directory(pytester: pytest.Pyt
 
     foo_log_path = pytester.path / "ci-logs" / "jubilant-deadbeef-test-file-foo-juju-debug.log"
     assert foo_log_path.exists()
-    assert not (pytester.path / ".logs").exists()
+    assert not (pytester.path / "logs").exists()
+
+
+def test_dump_logs_default_path_log_file_option_overrides_ini(pytester: pytest.Pytester):
+    pytester.makeconftest(CONFTEST)
+    pytester.makepyfile(test_file=TEST_FILE)
+    pytester.makeini("[pytest]\nlog_file = ini-logs/pytest.log\n")
+
+    result = pytester.runpytest("--juju-dump-logs", "--log-file", "cli-logs/pytest.log")
+    result.assert_outcomes(passed=1)
+
+    foo_log_path = pytester.path / "cli-logs" / "jubilant-deadbeef-test-file-foo-juju-debug.log"
+    assert foo_log_path.exists()
+    assert not (pytester.path / "ini-logs").exists()
 
 
 def test_dump_logs_default_path_ignores_log_file_without_directory(pytester: pytest.Pytester):
@@ -81,7 +94,7 @@ def test_dump_logs_default_path_ignores_log_file_without_directory(pytester: pyt
     result = pytester.runpytest("--juju-dump-logs")
     result.assert_outcomes(passed=1)
 
-    foo_log_path = pytester.path / ".logs" / "jubilant-deadbeef-test-file-foo-juju-debug.log"
+    foo_log_path = pytester.path / "logs" / "jubilant-deadbeef-test-file-foo-juju-debug.log"
     assert foo_log_path.exists()
     assert not list(pytester.path.glob("*-juju-debug.log"))
 
@@ -93,7 +106,7 @@ def test_dump_logs_default_path_without_logging_plugin(pytester: pytest.Pytester
     result = pytester.runpytest("-p", "no:logging", "--juju-dump-logs")
     result.assert_outcomes(passed=1)
 
-    foo_log_path = pytester.path / ".logs" / "jubilant-deadbeef-test-file-foo-juju-debug.log"
+    foo_log_path = pytester.path / "logs" / "jubilant-deadbeef-test-file-foo-juju-debug.log"
     assert foo_log_path.exists()
 
 
