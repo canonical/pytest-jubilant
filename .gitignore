@@ -4,6 +4,7 @@ build
 dist
 .coverage
 .report
+logs/
 .logs/
 /tests/.logs/
 .tmp/
