@@ -29,7 +29,6 @@ def test_juju_debug_log_on_fail(pytester: pytest.Pytester, tmp_path: pathlib.Pat
 
     # We expect this session to fail.
     outcomes = result.parseoutcomes()
-    print(outcomes)
     assert outcomes.get("failed") == 2
 
     # test_file1
@@ -75,7 +74,6 @@ def test_juju_debug_log_on_pass(pytester: pytest.Pytester, tmp_path: pathlib.Pat
 
     # We expect this session to pass.
     outcomes = result.parseoutcomes()
-    print(outcomes)
     assert outcomes.get("passed") == 2
     assert "failed" not in outcomes
 
