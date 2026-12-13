@@ -49,12 +49,13 @@ zizmor = [
     "zizmor~=1.23",
 ]
 tiobe = [
-    # These deps are only ever installed on the TIOBE runner, so we scope
-    # resolution to that runner's interpreter. This keeps the universal lock
+    # These deps are only ever installed on the TIOBE runner, into its system
+    # Python. Scoping them to 3.12 and newer keeps the universal lock
     # resolvable if a tool's requires-python later floats above this
-    # project's own (>=3.10).
-    "flake8~=7.3 ; python_version == '3.12.*'",
-    "pylint~=4.0 ; python_version == '3.12.*'",
+    # project's own (>=3.10), without tying them to one runner image's
+    # Python.
+    "flake8~=7.3 ; python_version >= '3.12'",
+    "pylint~=4.0 ; python_version >= '3.12'",
 ]
 
 [tool.uv]
